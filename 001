@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Программа поддержки сотрудников</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #f5f5f7;
+    color: #111827;
+  }
+
+  /* Липкое меню */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(7, 24, 61, 0.96); /* темно-синий */
+    backdrop-filter: blur(10px);
+  }
+
+  .site-header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-nav a {
+    color: #e5e7eb;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+    transition: color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .site-nav a:hover {
+    color: #ffffff;
+    opacity: 0.9;
+  }
+
+  /* Общие секции */
+  .section {
+    padding: 80px 20px;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Первый блок – темно-синий + легкий градиент */
+  .section-hero {
+    background: radial-gradient(circle at top left, #1f4bb8 0, #07183d 45%, #020617 100%);
+    color: #f9fafb;
+  }
+
+  /* Белая секция */
+  .section-white {
+    background: #ffffff;
+    color: #111827;
+  }
+
+  /* Светло-серая секция */
+  .section-gray {
+    background: #f3f4f6;
+    color: #111827;
+  }
+
+  /* Подвал – темно-синий */
+  .site-footer {
+    background: #020617;
+    color: #e5e7eb;
+    padding: 40px 20px;
+  }
+
+  .site-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* Карточки с тенью при наведении */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px 22px;
+    box-shadow: 0 0 0 rgba(15, 23, 42, 0);
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .section-hero .card {
+    background: rgba(15, 23, 42, 0.55);
+    border-color: rgba(148, 163, 184, 0.45);
+  }
+
+  .card:hover {
+    box-shadow: 0 18px 35px rgba(15, 23, 42, 0.15);
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.5);
+  }
+
+  /* Кнопки с hover */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #f9fafb;
+    box-shadow: 0 9px 22px rgba(37, 99, 235, 0.35);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: #e5e7eb;
+    border-color: rgba(148, 163, 184, 0.7);
+  }
+
+  .btn-outline:hover {
+    background: rgba(15, 23, 42, 0.75);
+    color: #ffffff;
+    border-color: #60a5fa;
+  }
+
+  /* Кнопка "Наверх" */
+  .back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 999;
+  }
+
+  .back-to-top-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: none;
+    background: #0f172a;
+    color: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.4);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  }
+
+  .back-to-top-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 32px rgba(37, 99, 235, 0.6);
+  }
+
+  .back-to-top-btn span {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  @media (max-width: 768px) {
+    .site-header-inner {
+      padding-inline: 14px;
+    }
+
+    .section {
+      padding: 52px 16px;
+    }
+
+    .back-to-top {
+      right: 16px;
+      bottom: 16px;
+    }
+  }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Шапка */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 28px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Главный баннер */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #4a6fa5 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .cta-button:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.6);
+        }
+
+        /* Для руководителей */
+        .for-leaders {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .for-leaders::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(41, 128, 185, 0.05) 100%);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .for-leaders::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(41, 128, 185, 0.05) 100%);
+            border-radius: 50%;
+            transform: translate(-30%, 30%);
+        }
+
+        .leaders-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .leaders-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .leaders-header h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .leaders-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .leaders-highlight {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .leaders-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .leader-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .leader-card.premium {
+            border-top: 5px solid var(--warning);
+        }
+
+        .leader-card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--secondary), #2980b9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+            color: white;
+        }
+
+        .leader-card h3 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .leader-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .leader-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .stat-item i {
+            color: var(--success);
+        }
+
+        .leader-cta {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .leader-cta h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .leader-cta p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button.secondary {
+            background-color: var(--warning);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        .cta-button.secondary:hover {
+            background-color: #e67e22;
+            box-shadow: 0 8px 20px rgba(243, 156, 18, 0.6);
+        }
+
+        /* Секция специалистов */
+        .specialists {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .specialists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .specialist-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .specialist-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .specialist-icon {
+            height: 80px;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: var(--secondary);
+        }
+
+        .specialist-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .specialist-content h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .specialist-content p {
+            color: #666;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .specialist-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .specialist-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .specialist-features i {
+            color: var(--success);
+            font-size: 14px;
+        }
+
+        .specialist-button {
+            align-self: flex-start;
+            background-color: var(--light);
+            color: var(--secondary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: auto;
+        }
+
+        .specialist-button:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* Преимущества */
+        .benefits {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: var(--secondary);
+        }
+
+        .benefit-item h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Как получить доступ */
+        .access {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .access-steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 50px auto 0;
+            position: relative;
+        }
+
+        .access-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--light);
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .contact-info i {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .specialists-grid, .leaders-cards {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .hero h1, .leaders-header h2 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero h1, .leaders-header h2 {
+                font-size: 2.4rem;
+            }
+            
+            .access-steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .access-steps::before {
+                display: none;
+            }
+            
+            .leader-card {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1, .leaders-header h2 {
+                font-size: 2rem;
+            }
+            
+            .specialists-grid, .leaders-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .leaders-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    
+<body id="top">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="site-logo">
+        <!-- сюда можешь вставить логотип или просто название -->
+        <span style="font-weight:600; color:#e5e7eb;">Программа поддержки сотрудников</span>
+      </div>
+      <nav class="site-nav">
+        <a href="#home">Главная</a>
+        <a href="#leaders">Для руководителей</a>
+        <a href="#specialists">Специалисты</a>
+        <a href="#benefits">Преимущества</a>
+        <a href="#access">Как получить доступ</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO СЕКЦИЯ -->
+    <section class="section section-hero" id="hero">
+      <div class="section-inner">
+        <!-- текущий главный заголовок и подзаголовок -->
+        
+        <h1>Программа поддержки сотрудников</h1>
+        <p>Комплексная помощь от профессиональных специалистов для улучшения качества жизни и повышения эффективности работы. Мы заботимся о вашем благополучии на всех уровнях.</p>
+
+        <div style="margin-top:24px; display:flex; flex-wrap:wrap; gap:12px;">
+          <a href="#business" class="btn btn-primary">Узнать о бизнес‑преимуществах</a>
+          <a href="#services" class="btn btn-outline">Посмотреть направления помощи</a>
+        </div>
+      </div>
+    </section>
+
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-hands-helping"></i></div>
+                    <div class="logo-text">Программа <span>Поддержки</span></div>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#leaders">Для руководителей</a></li>
+                        <li><a href="#specialists">Специалисты</a></li>
+                        <li><a href="#benefits">Преимущества</a></li>
+                        <li><a href="#access">Как получить доступ</a></li>
+                        <li><a href="#contacts">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Программа поддержки сотрудников</h1>
+                <p>Комплексная помощь от профессиональных специалистов для улучшения качества жизни и повышения эффективности работы. Мы заботимся о вашем благополучии на всех уровнях.</p>
+                <a href="#leaders" class="cta-button">Узнать о бизнес-преимуществах</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Для руководителей -->
+    <section class="for-leaders" id="leaders">
+        <div class="container leaders-container">
+            <div class="leaders-header">
+                <h2>Для HR-директоров и генеральных директоров</h2>
+                <p>Узнайте, как программа поддержки сотрудников <span class="leaders-highlight">повышает продуктивность, снижает текучку кадров и укрепляет корпоративную культуру</span> вашей компании</p>
+            </div>
+            
+            <div class="leaders-cards">
+                <div class="leader-card">
+                    <div class="leader-card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Повышение производительности</h3>
+                    <p>Сотрудники, получающие поддержку, работают на 20-30% эффективнее. Решение личных проблем позволяет сосредоточиться на рабочих задачах.</p>
+                    
+                    <div class="leader-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+25% производительность</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-clock"></i>
+                            <span>-18% больничных</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="leader-card premium">
+                    <div class="leader-card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Снижение текучки кадров</h3>
+                    <p>Программа поддержки увеличивает лояльность сотрудников. Компании с такими программами удерживают на 40% больше ценных специалистов.</p>
+                    
+                    <div class="leader-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-handshake"></i>
+                            <span>+35% лояльность</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-user-check"></i>
+                            <span>-40% текучесть</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="leader-card">
+                    <div class="leader-card-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Улучшение корпоративного климата</h3>
+                    <p>Счастливые сотрудники создают позитивную рабочую атмосферу. Снижается уровень конфликтов, повышается командный дух.</p>
+                    
+                    <div class="leader-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-smile"></i>
+                            <span>+50% удовлетворенность</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-comments"></i>
+                            <span>-60% конфликтов</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="leaders-cards">
+                <div class="leader-card">
+                    <div class="leader-card-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Конкурентное преимущество</h3>
+                    <p>Станьте привлекательным работодателем для топ-специалистов. 78% соискателей считают программы поддержки важным фактором при выборе работы.</p>
+                    
+                    <div class="leader-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-trophy"></i>
+                            <span>Топ-работодатель</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-star"></i>
+                            <span>+45% привлекательность</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="leader-card">
+                    <div class="leader-card-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Экономия бюджета</h3>
+                    <p>Снижение расходов на подбор персонала и адаптацию новых сотрудников. Каждый вложенный рубль приносит до 3 рублей экономии.</p>
+                    
+                    <div class="leader-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>ROI до 300%</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-piggy-bank"></i>
+                            <span>-50% расходы на найм</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="leader-card premium">
+                    <div class="leader-card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Управление рисками</h3>
+                    <p>Профилактика профессионального выгорания и связанных с ним проблем. Снижение юридических рисков благодаря своевременным консультациям.</p>
+                    
+                    <div class="leader-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-fire-extinguisher"></i>
+                            <span>-70% выгорание</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-balance-scale"></i>
+                            <span>Юридическая защита</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="leader-cta">
+                <h3>Готовы внедрить программу в вашей компании?</h3>
+                <p>Мы подготовили индивидуальные решения для компаний разного размера и отрасли. Получите бесплатную консультацию и расчет ROI для вашего бизнеса.</p>
+                <button class="cta-button secondary" id="leadersCta">Получить бизнес-предложение</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Специалисты -->
+    <section class="specialists" id="specialists">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши специалисты</h2>
+                <p>Профессиональная помощь в различных сферах жизни для вашего комфорта и развития</p>
+            </div>
+            
+            <div class="specialists-grid">
+                <!-- Психолог -->
+                <div class="specialist-card">
+                    <div class="specialist-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="specialist-content">
+                        <h3>Психолог</h3>
+                        <p>Профессиональная психологическая помощь для решения личных и рабочих проблем, снижения стресса и повышения качества жизни.</p>
+                        <ul class="specialist-features">
+                            <li><i class="fas fa-check"></i> Консультации онлайн и оффлайн</li>
+                            <li><i class="fas fa-check"></i> Индивидуальный подход</li>
+                            <li><i class="fas fa-check"></i> Конфиденциальность</li>
+                        </ul>
+                        <button class="specialist-button">Записаться</button>
+                    </div>
+                </div>
+                
+                <!-- Юрист -->
+                <div class="specialist-card">
+                    <div class="specialist-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="specialist-content">
+                        <h3>Юрист</h3>
+                        <p>Юридические консультации по любым вопросам: трудовое право, семейные споры, жилищные вопросы и многое другое.</p>
+                        <ul class="specialist-features">
+                            <li><i class="fas fa-check"></i> Правовой анализ ситуаций</li>
+                            <li><i class="fas fa-check"></i> Помощь с документами</li>
+                            <li><i class="fas fa-check"></i> Защита прав сотрудников</li>
+                        </ul>
+                        <button class="specialist-button">Записаться</button>
+                    </div>
+                </div>
+                
+                <!-- Коуч-тренер -->
+                <div class="specialist-card">
+                    <div class="specialist-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="specialist-content">
+                        <h3>Коуч-тренер</h3>
+                        <p>Помощь в постановке и достижении целей, карьерном росте, развитии лидерских качеств и повышении продуктивности.</p>
+                        <ul class="specialist-features">
+                            <li><i class="fas fa-check"></i> Карьерное консультирование</li>
+                            <li><i class="fas fa-check"></i> Развитие soft skills</li>
+                            <li><i class="fas fa-check"></i> Планирование развития</li>
+                        </ul>
+                        <button class="specialist-button">Записаться</button>
+                    </div>
+                </div>
+                
+                <!-- Фитнес-тренер -->
+                <div class="specialist-card">
+                    <div class="specialist-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div class="specialist-content">
+                        <h3>Фитнес-тренер</h3>
+                        <p>Индивидуальные программы тренировок, консультации по питанию и здоровому образу жизни для поддержания отличной формы.</p>
+                        <ul class="specialist-features">
+                            <li><i class="fas fa-check"></i> Персональные тренировки</li>
+                            <li><i class="fas fa-check"></i> Программы питания</li>
+                            <li><i class="fas fa-check"></i> Онлайн-занятия</li>
+                        </ul>
+                        <button class="specialist-button">Записаться</button>
+                    </div>
+                </div>
+                
+                <!-- Зооконсультант -->
+                <div class="specialist-card">
+                    <div class="specialist-icon">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <div class="specialist-content">
+                        <h3>Зооконсультант</h3>
+                        <p>Консультации по уходу за домашними животными, решению поведенческих проблем и созданию гармоничных отношений с питомцами.</p>
+                        <ul class="specialist-features">
+                            <li><i class="fas fa-check"></i> Консультации по уходу</li>
+                            <li><i class="fas fa-check"></i> Коррекция поведения</li>
+                            <li><i class="fas fa-check"></i> Рекомендации по питанию</li>
+                        </ul>
+                        <button class="specialist-button">Записаться</button>
+                    </div>
+                </div>
+                
+                <!-- Консультант по возврату налогов -->
+                <div class="specialist-card">
+                    <div class="specialist-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <div class="specialist-content">
+                        <h3>Консультант по возврату налогов</h3>
+                        <p>Помощь в оформлении налоговых вычетов: имущественных, социальных, инвестиционных и других предусмотренных законом.</p>
+                        <ul class="specialist-features">
+                            <li><i class="fas fa-check"></i> Помощь с документами</li>
+                            <li><i class="fas fa-check"></i> Консультации по вычетам</li>
+                            <li><i class="fas fa-check"></i> Экономия ваших средств</li>
+                        </ul>
+                        <button class="specialist-button">Записаться</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-title">
+                <h2>Преимущества программы</h2>
+                <p>Почему программа поддержки сотрудников так важна для вас и вашей организации</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Забота о здоровье</h3>
+                    <p>Физическое и психическое здоровье сотрудников - наш приоритет</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Повышение продуктивности</h3>
+                    <p>Счастливые сотрудники работают эффективнее на 20-30%</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Улучшение климата в коллективе</h3>
+                    <p>Программа способствует созданию дружеской атмосферы</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Финансовая экономия</h3>
+                    <p>Возврат налогов и юридическая помощь экономят ваши деньги</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как получить доступ -->
+    <section class="access" id="access">
+        <div class="container">
+            <div class="section-title">
+                <h2>Как получить доступ</h2>
+                <p>Всего три простых шага к профессиональной поддержке</p>
+            </div>
+            
+            <div class="access-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Регистрация</h3>
+                    <p>Обратитесь в HR-отдел вашей компании для получения доступа к программе</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Выбор специалиста</h3>
+                    <p>Войдите в личный кабинет и выберите нужного специалиста</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Консультация</h3>
+                    <p>Запишитесь на удобное время и получите профессиональную помощь</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Программа поддержки</h3>
+                    <p>Комплексная программа заботы о сотрудниках, направленная на улучшение качества жизни и повышение эффективности работы.</p>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>8 (800) 123-45-67</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@employee-care.ru</span>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Специалисты</h3>
+                    <ul class="footer-links">
+                        <li><a href="#specialists">Психолог</a></li>
+                        <li><a href="#specialists">Юрист</a></li>
+                        <li><a href="#specialists">Коуч-тренер</a></li>
+                        <li><a href="#specialists">Фитнес-тренер</a></li>
+                        <li><a href="#specialists">Зооконсультант</a></li>
+                        <li><a href="#specialists">Консультант по возврату налогов</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Для руководителей</h3>
+                    <ul class="footer-links">
+                        <li><a href="#leaders">Бизнес-преимущества</a></li>
+                        <li><a href="#leaders">Расчет ROI</a></li>
+                        <li><a href="#leaders">Корпоративные решения</a></li>
+                        <li><a href="#leaders">Внедрение программы</a></li>
+                        <li><a href="#leaders">Кейсы компаний</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Программа поддержки сотрудников. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                if(this.getAttribute('href') === '#') return;
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if(targetElement) {
+                    // Закрываем мобильное меню если оно открыто
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Анимация карточек при прокрутке
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Наблюдаем за карточками специалистов
+        document.querySelectorAll('.specialist-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+        
+        // Наблюдаем за карточками для руководителей
+        document.querySelectorAll('.leader-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+        
+        // Наблюдаем за преимуществами
+        document.querySelectorAll('.benefit-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(item);
+        });
+        
+        // Наблюдаем за шагами
+        document.querySelectorAll('.step').forEach(step => {
+            step.style.opacity = '0';
+            step.style.transform = 'translateY(20px)';
+            step.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(step);
+        });
+        
+        // Обработка кнопок "Записаться"
+        document.querySelectorAll('.specialist-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const specialistName = this.closest('.specialist-content').querySelector('h3').textContent;
+                alert(`Спасибо за ваш интерес к консультации ${specialistName}! Наш менеджер свяжется с вами в ближайшее время для уточнения деталей записи.`);
+            });
+        });
+        
+        // Обработка кнопки для руководителей
+        document.getElementById('leadersCta').addEventListener('click', function() {
+            const modalHtml = `
+                <div class="modal-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 2000;">
+                    <div class="modal-content" style="background: white; padding: 40px; border-radius: 15px; max-width: 500px; width: 90%; position: relative;">
+                        <button class="modal-close" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; color: #666;">&times;</button>
+                        <h2 style="color: #2c3e50; margin-bottom: 20px;">Получить бизнес-предложение</h2>
+                        <p style="margin-bottom: 25px; color: #666;">Оставьте ваши контакты, и наш специалист по корпоративным решениям свяжется с вами в течение 2 часов для подготовки индивидуального предложения.</p>
+                        <form id="businessProposalForm" style="display: flex; flex-direction: column; gap: 15px;">
+                            <input type="text" placeholder="Ваше имя" required style="padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+                            <input type="text" placeholder="Должность" required style="padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+                            <input type="text" placeholder="Название компании" required style="padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+                            <input type="email" placeholder="Email" required style="padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+                            <input type="tel" placeholder="Телефон" required style="padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+                            <input type="number" placeholder="Количество сотрудников" style="padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+                            <button type="submit" style="background: #f39c12; color: white; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 10px;">Получить предложение</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            
+            // Закрытие модального окна
+            document.querySelector('.modal-overlay').addEventListener('click', function(e) {
+                if(e.target.classList.contains('modal-overlay') || e.target.classList.contains('modal-close')) {
+                    document.body.removeChild(this);
+                }
+            });
+            
+            // Обработка формы
+            document.getElementById('businessProposalForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Спасибо за заявку! Наш менеджер по корпоративным решениям свяжется с вами в течение 2 часов для подготовки индивидуального предложения.');
+                document.body.removeChild(document.querySelector('.modal-overlay'));
+            });
+        });
+        
+        // Обработка кнопки "Узнать о бизнес-преимуществах"
+        document.querySelector('.hero .cta-button').addEventListener('click', function(e) {
+            if(this.getAttribute('href') === '#leaders') {
+                e.preventDefault();
+                document.querySelector('#leaders').scrollIntoView({behavior: 'smooth'});
+            }
+        });
+    </script>
+</body>
+</html>
